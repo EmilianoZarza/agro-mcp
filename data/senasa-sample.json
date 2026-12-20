@@ -1,0 +1,395 @@
+{
+  "source": "agro-mcp curated sample based on public SENASA phytosanitary registry categories",
+  "lastUpdated": "2026-12-01",
+  "disclaimer": "Dataset curado con fines de referencia y demostración. Verifique siempre registro vigente, cultivos habilitados, dosis exactas, banda toxicológica y período de carencia en el marbete oficial y en el registro oficial de SENASA antes de aplicar.",
+  "products": [
+    {
+      "registroSenasa": "34510",
+      "nombreComercial": "Roundup Full II",
+      "principioActivo": "Glifosato",
+      "concentracion": "66,2% SL (sal potásica, 54% eq. ácido)",
+      "claseUso": "Herbicida",
+      "bandaToxicologica": "Clase IV - Verde",
+      "cultivosHabilitados": ["soja", "maíz", "algodón", "barbecho químico"],
+      "carenciaDias": {
+        "soja": 7,
+        "maíz": 7,
+        "algodón": 7,
+        "barbecho químico": 0
+      },
+      "carenciaResumen": "7 días en soja/maíz/algodón; barbecho sin carencia específica según etiqueta.",
+      "dosisOrientativa": "1,5 a 3,0 L/ha según maleza y estadio."
+    },
+    {
+      "registroSenasa": "32840",
+      "nombreComercial": "Atrazina 90 WG",
+      "principioActivo": "Atrazina",
+      "concentracion": "90% WG",
+      "claseUso": "Herbicida",
+      "bandaToxicologica": "Clase III - Azul",
+      "cultivosHabilitados": ["maíz", "sorgo", "caña de azúcar"],
+      "carenciaDias": {
+        "maíz": 60,
+        "sorgo": 60,
+        "caña de azúcar": 90
+      },
+      "carenciaResumen": "60 días en maíz y sorgo; 90 días en caña de azúcar.",
+      "dosisOrientativa": "1,0 a 2,2 kg/ha según textura y materia orgánica del suelo."
+    },
+    {
+      "registroSenasa": "39120",
+      "nombreComercial": "2,4-D Enlist Colex-D",
+      "principioActivo": "2,4-D sal colina",
+      "concentracion": "45,6% SL",
+      "claseUso": "Herbicida",
+      "bandaToxicologica": "Clase III - Azul",
+      "cultivosHabilitados": ["soja Enlist", "maíz Enlist", "trigo", "cebada", "barbecho químico"],
+      "carenciaDias": {
+        "soja Enlist": 14,
+        "maíz Enlist": 14,
+        "trigo": 14,
+        "cebada": 14,
+        "barbecho químico": 0
+      },
+      "carenciaResumen": "14 días en cultivos habilitados; respetar período de espera pre-siembra en barbecho.",
+      "dosisOrientativa": "1,5 a 2,5 L/ha según maleza de hoja ancha."
+    },
+    {
+      "registroSenasa": "35211",
+      "nombreComercial": "Dual Gold",
+      "principioActivo": "S-Metolacloro",
+      "concentracion": "96% EC",
+      "claseUso": "Herbicida",
+      "bandaToxicologica": "Clase III - Azul",
+      "cultivosHabilitados": ["soja", "maíz", "girasol", "maní", "sorgo"],
+      "carenciaDias": {
+        "soja": 60,
+        "maíz": 60,
+        "girasol": 60,
+        "maní": 60,
+        "sorgo": 60
+      },
+      "carenciaResumen": "Uso preemergente; 60 días entre aplicación y cosecha.",
+      "dosisOrientativa": "1,0 a 1,6 L/ha en preemergencia."
+    },
+    {
+      "registroSenasa": "37602",
+      "nombreComercial": "Authority",
+      "principioActivo": "Sulfentrazone",
+      "concentracion": "50% SC",
+      "claseUso": "Herbicida",
+      "bandaToxicologica": "Clase III - Azul",
+      "cultivosHabilitados": ["soja", "girasol", "caña de azúcar", "tabaco"],
+      "carenciaDias": {
+        "soja": 90,
+        "girasol": 90,
+        "caña de azúcar": 120,
+        "tabaco": 60
+      },
+      "carenciaResumen": "Aplicación preemergente; verificar restricciones de rotación en marbete.",
+      "dosisOrientativa": "0,35 a 0,6 L/ha según suelo y presión de malezas."
+    },
+    {
+      "registroSenasa": "31904",
+      "nombreComercial": "Banvel Dicamba",
+      "principioActivo": "Dicamba",
+      "concentracion": "57,8% SL",
+      "claseUso": "Herbicida",
+      "bandaToxicologica": "Clase II - Amarilla",
+      "cultivosHabilitados": ["maíz", "trigo", "sorgo", "pasturas", "barbecho químico"],
+      "carenciaDias": {
+        "maíz": 30,
+        "trigo": 30,
+        "sorgo": 30,
+        "pasturas": 14,
+        "barbecho químico": 0
+      },
+      "carenciaResumen": "30 días en granos; 14 días para pastoreo en pasturas; extremar precaución por deriva.",
+      "dosisOrientativa": "0,15 a 0,3 L/ha según cultivo y maleza."
+    },
+    {
+      "registroSenasa": "30455",
+      "nombreComercial": "Gramoxone Super",
+      "principioActivo": "Paraquat",
+      "concentracion": "27,6% SL",
+      "claseUso": "Herbicida",
+      "bandaToxicologica": "Clase Ib - Roja",
+      "cultivosHabilitados": ["barbecho químico", "soja desecación", "algodón", "frutales"],
+      "carenciaDias": {
+        "barbecho químico": 0,
+        "soja desecación": 7,
+        "algodón": 7,
+        "frutales": 7
+      },
+      "carenciaResumen": "Producto de alta toxicidad (banda roja); uso restringido con receta agronómica.",
+      "dosisOrientativa": "1,5 a 2,5 L/ha según cobertura de malezas."
+    },
+    {
+      "registroSenasa": "36408",
+      "nombreComercial": "Liberty",
+      "principioActivo": "Glufosinato de amonio",
+      "concentracion": "20% SL",
+      "claseUso": "Herbicida",
+      "bandaToxicologica": "Clase III - Azul",
+      "cultivosHabilitados": ["maíz LL", "barbecho químico", "soja", "vid", "frutales"],
+      "carenciaDias": {
+        "maíz LL": 45,
+        "barbecho químico": 0,
+        "soja": 14,
+        "vid": 14,
+        "frutales": 14
+      },
+      "carenciaResumen": "45 días en maíz tolerante; 14 días en frutales/vid; aplicación de contacto.",
+      "dosisOrientativa": "1,5 a 2,5 L/ha con buen mojado y alta luminosidad."
+    },
+    {
+      "registroSenasa": "33118",
+      "nombreComercial": "Select",
+      "principioActivo": "Cletodim",
+      "concentracion": "24% EC",
+      "claseUso": "Herbicida",
+      "bandaToxicologica": "Clase III - Azul",
+      "cultivosHabilitados": ["soja", "girasol", "alfalfa", "maní", "algodón"],
+      "carenciaDias": {
+        "soja": 30,
+        "girasol": 60,
+        "alfalfa": 21,
+        "maní": 40,
+        "algodón": 60
+      },
+      "carenciaResumen": "30 días en soja; 60 días en girasol y algodón; 21 días en alfalfa.",
+      "dosisOrientativa": "0,4 a 1,0 L/ha + coadyuvante recomendado."
+    },
+    {
+      "registroSenasa": "31567",
+      "nombreComercial": "Sencor Metribuzin",
+      "principioActivo": "Metribuzin",
+      "concentracion": "48% SC",
+      "claseUso": "Herbicida",
+      "bandaToxicologica": "Clase III - Azul",
+      "cultivosHabilitados": ["soja", "papa", "tomate", "trigo"],
+      "carenciaDias": {
+        "soja": 60,
+        "papa": 30,
+        "tomate": 21,
+        "trigo": 45
+      },
+      "carenciaResumen": "60 días en soja preemergente; 30 días en papa.",
+      "dosisOrientativa": "0,4 a 1,0 L/ha según textura del suelo y sensibilidad varietal."
+    },
+    {
+      "registroSenasa": "35890",
+      "nombreComercial": "Amistar Xtra",
+      "principioActivo": "Azoxistrobina + Ciproconazol",
+      "concentracion": "20% + 8% SC",
+      "claseUso": "Fungicida",
+      "bandaToxicologica": "Clase III - Azul",
+      "cultivosHabilitados": ["soja", "trigo", "cebada", "maíz", "girasol"],
+      "carenciaDias": {
+        "soja": 21,
+        "trigo": 35,
+        "cebada": 35,
+        "maíz": 35,
+        "girasol": 30
+      },
+      "carenciaResumen": "21 días en soja; 35 días en cereales de invierno y maíz; 30 días en girasol.",
+      "dosisOrientativa": "0,3 a 0,5 L/ha en aplicación foliar preventiva."
+    },
+    {
+      "registroSenasa": "36214",
+      "nombreComercial": "Opera",
+      "principioActivo": "Piraclostrobin + Epoxiconazol",
+      "concentracion": "13,3% + 5% SE",
+      "claseUso": "Fungicida",
+      "bandaToxicologica": "Clase III - Azul",
+      "cultivosHabilitados": ["soja", "maíz", "trigo", "cebada"],
+      "carenciaDias": {
+        "soja": 20,
+        "maíz": 40,
+        "trigo": 35,
+        "cebada": 35
+      },
+      "carenciaResumen": "20 días en soja; 35 días en trigo y cebada; 40 días en maíz.",
+      "dosisOrientativa": "0,5 a 0,75 L/ha según presión de enfermedades foliares."
+    },
+    {
+      "registroSenasa": "38450",
+      "nombreComercial": "Cripton",
+      "principioActivo": "Trifloxistrobin + Protioconazol",
+      "concentracion": "15% + 17,5% SC",
+      "claseUso": "Fungicida",
+      "bandaToxicologica": "Clase III - Azul",
+      "cultivosHabilitados": ["soja", "trigo", "cebada", "maíz"],
+      "carenciaDias": {
+        "soja": 30,
+        "trigo": 35,
+        "cebada": 35,
+        "maíz": 30
+      },
+      "carenciaResumen": "30 días en soja y maíz; 35 días en trigo y cebada.",
+      "dosisOrientativa": "0,4 a 0,6 L/ha según enfermedad objetivo."
+    },
+    {
+      "registroSenasa": "38912",
+      "nombreComercial": "Orquesta Ultra",
+      "principioActivo": "Fluxapiroxad + Piraclostrobin + Epoxiconazol",
+      "concentracion": "5% + 8,1% + 5% EC",
+      "claseUso": "Fungicida",
+      "bandaToxicologica": "Clase II - Amarilla",
+      "cultivosHabilitados": ["soja", "trigo", "cebada", "maní"],
+      "carenciaDias": {
+        "soja": 30,
+        "trigo": 35,
+        "cebada": 35,
+        "maní": 30
+      },
+      "carenciaResumen": "30 días en soja y maní; 35 días en trigo y cebada.",
+      "dosisOrientativa": "0,8 a 1,2 L/ha en aplicación foliar."
+    },
+    {
+      "registroSenasa": "31022",
+      "nombreComercial": "Carbendazim 50",
+      "principioActivo": "Carbendazim",
+      "concentracion": "50% SC",
+      "claseUso": "Fungicida",
+      "bandaToxicologica": "Clase IV - Verde",
+      "cultivosHabilitados": ["soja", "trigo", "girasol", "maní", "cítricos"],
+      "carenciaDias": {
+        "soja": 21,
+        "trigo": 30,
+        "girasol": 30,
+        "maní": 21,
+        "cítricos": 14
+      },
+      "carenciaResumen": "21 días en soja y maní; 30 días en trigo y girasol; verificar restricciones vigentes.",
+      "dosisOrientativa": "0,5 a 1,0 L/ha según enfermedad."
+    },
+    {
+      "registroSenasa": "37105",
+      "nombreComercial": "Coragen",
+      "principioActivo": "Clorantraniliprol",
+      "concentracion": "20% SC",
+      "claseUso": "Insecticida",
+      "bandaToxicologica": "Clase IV - Verde",
+      "cultivosHabilitados": ["soja", "maíz", "girasol", "manzana", "tomate"],
+      "carenciaDias": {
+        "soja": 7,
+        "maíz": 14,
+        "girasol": 14,
+        "manzana": 14,
+        "tomate": 3
+      },
+      "carenciaResumen": "7 días en soja; 14 días en maíz, girasol y manzana; 3 días en tomate.",
+      "dosisOrientativa": "0,05 a 0,1 L/ha para control de lepidópteros."
+    },
+    {
+      "registroSenasa": "36544",
+      "nombreComercial": "Engeo",
+      "principioActivo": "Tiametoxam + Lambdacialotrina",
+      "concentracion": "14,1% + 10,6% SC",
+      "claseUso": "Insecticida",
+      "bandaToxicologica": "Clase II - Amarilla",
+      "cultivosHabilitados": ["soja", "trigo", "maíz", "alfalfa", "algodón"],
+      "carenciaDias": {
+        "soja": 21,
+        "trigo": 30,
+        "maíz": 21,
+        "alfalfa": 14,
+        "algodón": 21
+      },
+      "carenciaResumen": "21 días en soja/maíz/algodón; 30 días en trigo; peligroso para abejas.",
+      "dosisOrientativa": "0,15 a 0,25 L/ha según plaga (chinches, pulgones, orugas)."
+    },
+    {
+      "registroSenasa": "34009",
+      "nombreComercial": "Karate Zeon",
+      "principioActivo": "Lambdacialotrina",
+      "concentracion": "5% CS",
+      "claseUso": "Insecticida",
+      "bandaToxicologica": "Clase II - Amarilla",
+      "cultivosHabilitados": ["soja", "maíz", "trigo", "girasol", "sorgo", "alfalfa"],
+      "carenciaDias": {
+        "soja": 14,
+        "maíz": 14,
+        "trigo": 21,
+        "girasol": 21,
+        "sorgo": 21,
+        "alfalfa": 7
+      },
+      "carenciaResumen": "14 días en soja y maíz; 21 días en trigo, girasol y sorgo.",
+      "dosisOrientativa": "0,1 a 0,25 L/ha según plaga."
+    },
+    {
+      "registroSenasa": "33781",
+      "nombreComercial": "Talstar",
+      "principioActivo": "Bifentrin",
+      "concentracion": "10% EC",
+      "claseUso": "Insecticida",
+      "bandaToxicologica": "Clase II - Amarilla",
+      "cultivosHabilitados": ["soja", "maíz", "algodón", "trigo", "tomate"],
+      "carenciaDias": {
+        "soja": 21,
+        "maíz": 30,
+        "algodón": 21,
+        "trigo": 30,
+        "tomate": 7
+      },
+      "carenciaResumen": "21 días en soja y algodón; 30 días en maíz y trigo.",
+      "dosisOrientativa": "0,15 a 0,3 L/ha según presión de plagas."
+    },
+    {
+      "registroSenasa": "35088",
+      "nombreComercial": "Gaucho",
+      "principioActivo": "Imidacloprid",
+      "concentracion": "60% FS",
+      "claseUso": "Curasemillas",
+      "bandaToxicologica": "Clase II - Amarilla",
+      "cultivosHabilitados": ["trigo", "maíz", "sorgo", "girasol", "cebada"],
+      "carenciaDias": {
+        "trigo": 0,
+        "maíz": 0,
+        "sorgo": 0,
+        "girasol": 0,
+        "cebada": 0
+      },
+      "carenciaResumen": "Tratamiento de semilla; sin carencia foliar (respetar uso exclusivo para siembra).",
+      "dosisOrientativa": "70 a 200 mL cada 100 kg de semilla según cultivo."
+    },
+    {
+      "registroSenasa": "34219",
+      "nombreComercial": "Abamectina 1,8",
+      "principioActivo": "Abamectina",
+      "concentracion": "1,8% EC",
+      "claseUso": "Insecticida",
+      "bandaToxicologica": "Clase II - Amarilla",
+      "cultivosHabilitados": ["soja", "algodón", "tomate", "frutilla", "cítricos"],
+      "carenciaDias": {
+        "soja": 21,
+        "algodón": 21,
+        "tomate": 3,
+        "frutilla": 3,
+        "cítricos": 7
+      },
+      "carenciaResumen": "21 días en soja y algodón; 3 días en tomate y frutilla; control de ácaros y minadores.",
+      "dosisOrientativa": "0,25 a 0,5 L/ha según cultivo y nivel de infestación."
+    },
+    {
+      "registroSenasa": "34873",
+      "nombreComercial": "Maxim XL",
+      "principioActivo": "Fludioxonil + Metalaxil-M",
+      "concentracion": "2,5% + 1% FS",
+      "claseUso": "Curasemillas",
+      "bandaToxicologica": "Clase IV - Verde",
+      "cultivosHabilitados": ["soja", "maíz", "sorgo", "girasol", "maní"],
+      "carenciaDias": {
+        "soja": 0,
+        "maíz": 0,
+        "sorgo": 0,
+        "girasol": 0,
+        "maní": 0
+      },
+      "carenciaResumen": "Tratamiento de semilla fungicida; uso exclusivo para siembra (no apto consumo).",
+      "dosisOrientativa": "100 a 150 mL cada 100 kg de semilla."
+    }
+  ]
+}
