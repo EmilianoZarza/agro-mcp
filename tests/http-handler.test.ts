@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import healthHandler from "../api/health.js";
+import mcpHandler from "../api/mcp.js";
 import { AGRO_TOOL_NAMES, createHealthResponse, createMcpHttpHandler } from "../src/http-handler.js";
 
 function mcpPostRequest(body: unknown): Request {
@@ -159,5 +161,52 @@ describe("MCP Streamable HTTP handler", () => {
     expect(body.mode).toBe("stateless");
     expect(body.endpoint).toBe("/mcp");
     expect(body.tools).toEqual([...AGRO_TOOL_NAMES]);
+  });
+
+  it("api/health.ts standalone fetch handler responds 200 OK with CORS", async () => {
+    const res = healthHandler.fetch(new Request("https://agro-mcp.example.com/health"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
+    const body = (await res.json()) as { status: string; tools: string[] };
+    expect(body.status).toBe("ok");
+    expect(body.tools).toEqual([...AGRO_TOOL_NAMES]);
+  });
+
+  it("api/mcp.ts fetch handler handles initialize and bundled search_senasa call", async () => {
+    const initRes = await mcpHandler.fetch(
+      mcpPostRequest({
+        jsonrpc: "2.0",
+        id: 10,
+        method: "initialize",
+        params: {
+          protocolVersion: "2024-11-05",
+          capabilities: {},
+          clientInfo: { name: "vercel-test", version: "1.0.0" },
+        },
+      }),
+    );
+    expect(initRes.status).toBe(200);
+
+    const searchRes = await mcpHandler.fetch(
+      mcpPostRequest({
+        jsonrpc: "2.0",
+        id: 11,
+        method: "tools/call",
+        params: {
+          name: "search_senasa",
+          arguments: { query: "glifosato" },
+        },
+      }),
+    );
+    expect(searchRes.status).toBe(200);
+    const searchBody = (await searchRes.json()) as {
+      result?: { content?: Array<{ type: string; text: string }> };
+    };
+    const parsed = JSON.parse(searchBody.result?.content?.[0]?.text ?? "{}") as {
+      returnedCount: number;
+      results: Array<{ nombreComercial: string }>;
+    };
+    expect(parsed.returnedCount).toBeGreaterThan(0);
+    expect(parsed.results[0]?.nombreComercial).toBe("Roundup Full II");
   });
 });

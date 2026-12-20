@@ -1,7 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
 import { z } from "zod";
+import defaultSenasaJson from "../../data/senasa-sample.json" with { type: "json" };
 
 const SenasaProductSchema = z.object({
   registroSenasa: z.string(),
@@ -53,25 +52,6 @@ export function normalizeText(value: string): string {
     .trim();
 }
 
-function resolveDefaultDatasetPath(): string {
-  const currentDir = path.dirname(fileURLToPath(import.meta.url));
-  const candidates = [
-    path.resolve(currentDir, "../data/senasa-sample.json"),
-    path.resolve(currentDir, "../../data/senasa-sample.json"),
-    path.resolve(process.cwd(), "data/senasa-sample.json"),
-  ];
-
-  for (const candidate of candidates) {
-    if (existsSync(candidate)) {
-      return candidate;
-    }
-  }
-
-  throw new Error(
-    `No se encontró el archivo de datos SENASA. Rutas probadas: ${candidates.join(", ")}`,
-  );
-}
-
 function scoreProduct(product: SenasaProduct, normalizedQuery: string): number {
   const name = normalizeText(product.nombreComercial);
   const ingredient = normalizeText(product.principioActivo);
@@ -109,13 +89,14 @@ export class SenasaIndex {
       return this.dataset;
     }
 
-    const resolvedPath = this.filePath ?? resolveDefaultDatasetPath();
-    const rawContent = readFileSync(resolvedPath, "utf8");
-    const json: unknown = JSON.parse(rawContent);
+    const json: unknown = this.filePath
+      ? JSON.parse(readFileSync(this.filePath, "utf8"))
+      : defaultSenasaJson;
+    const sourceLabel = this.filePath ?? "data/senasa-sample.json (bundled)";
     const parsed = SenasaDatasetSchema.safeParse(json);
 
     if (!parsed.success) {
-      throw new Error(`El dataset SENASA en ${resolvedPath} es inválido: ${parsed.error.message}`);
+      throw new Error(`El dataset SENASA en ${sourceLabel} es inválido: ${parsed.error.message}`);
     }
 
     this.dataset = parsed.data;
