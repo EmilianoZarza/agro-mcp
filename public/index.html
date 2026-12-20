@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>agro-mcp v0.1.0 — Servidor MCP del agro argentino</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f8f5;
+        --card: #ffffff;
+        --text: #1a241b;
+        --muted: #526354;
+        --accent: #2f7d4a;
+        --accent-soft: #e6f3ea;
+        --border: #d8e2d9;
+        --code-bg: #111812;
+        --code-text: #e6f4ea;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1510;
+          --card: #162017;
+          --text: #e9f1ea;
+          --muted: #9eb1a1;
+          --accent: #52b774;
+          --accent-soft: #1d3324;
+          --border: #263628;
+          --code-bg: #090d0a;
+          --code-text: #dff2e4;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      main {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 3rem 1.25rem 4rem;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 2.2rem;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        margin: 0 0 2rem;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 1.25rem;
+      }
+      h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.1rem;
+      }
+      ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+      li {
+        margin-bottom: 0.4rem;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.9em;
+      }
+      .endpoints {
+        display: grid;
+        gap: 0.75rem;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+      .endpoint {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+      }
+      .endpoint strong {
+        color: var(--accent);
+      }
+      .endpoint p {
+        margin: 0.3rem 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      pre {
+        margin: 0.75rem 0 0;
+        padding: 1rem;
+        border-radius: 8px;
+        background: var(--code-bg);
+        color: var(--code-text);
+        overflow-x: auto;
+        font-size: 0.85rem;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      footer {
+        margin-top: 2rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">MCP Streamable HTTP · v0.1.0</span>
+      <h1>agro-mcp</h1>
+      <p class="subtitle">
+        Servidor Model Context Protocol (MCP) en TypeScript con datos del agro argentino para agentes de IA.
+      </p>
+
+      <section class="card">
+        <h2>Endpoints</h2>
+        <div class="endpoints">
+          <div class="endpoint">
+            <strong>POST /mcp</strong>
+            <p>Endpoint MCP Streamable HTTP (modo stateless).</p>
+          </div>
+          <div class="endpoint">
+            <strong>GET <a href="/health">/health</a></strong>
+            <p>Estado del servidor, versión y listado de herramientas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Herramientas disponibles</h2>
+        <ul>
+          <li><code>get_exchange_rates</code> — Dólar oficial, MEP (bolsa), blue y mayorista desde DolarApi (TTL 5 min) con spread vs oficial.</li>
+          <li><code>get_field_weather</code> — Pronóstico por lat/lon desde Open-Meteo (sin API key) con bandera <code>sprayWindowOk</code>.</li>
+          <li><code>get_grain_prices</code> — Precios de referencia de soja, maíz, trigo y girasol en <code>USD/tn</code> o <code>ARS/tn</code>.</li>
+          <li><code>search_senasa</code> — Búsqueda insensible a tildes sobre el dataset curado <code>data/senasa-sample.json</code>.</li>
+          <li><code>calc_spray_dose</code> — Cálculo de dosis total, redondeo <code>Math.ceil</code> a envases cerrados, sobrante y USD/ha.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Configuración remota MCP</h2>
+        <pre id="snippet">{
+  "mcpServers": {
+    "agro-mcp": {
+      "url": "https://TU-PROYECTO.vercel.app/mcp"
+    }
+  }
+}</pre>
+      </section>
+
+      <footer>
+        MIT © 2026 Emiliano Zarza ·
+        <a href="https://github.com/EmilianoZarza/agro-mcp" target="_blank" rel="noreferrer">GitHub</a>
+      </footer>
+    </main>
+    <script>
+      if (window.location.origin && window.location.origin !== "null") {
+        var el = document.getElementById("snippet");
+        if (el) {
+          el.textContent = JSON.stringify(
+            { mcpServers: { "agro-mcp": { url: window.location.origin + "/mcp" } } },
+            null,
+            2,
+          );
+        }
+      }
+    </script>
+  </body>
+</html>

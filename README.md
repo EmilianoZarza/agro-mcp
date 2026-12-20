@@ -106,6 +106,28 @@ Archivo: `~/.gemini/settings.json`:
 }
 ```
 
+### Despliegue en Vercel (MCP Streamable HTTP)
+
+El repositorio incluye soporte listo para producción en Vercel mediante transporte **Streamable HTTP stateless** (`api/mcp.ts` y `api/health.ts` + `vercel.json` + landing en `public/index.html`):
+
+- **`/`** — Landing page con documentación y snippet dinámico de conexión.
+- **`POST /mcp`** — Endpoint MCP Streamable HTTP (`sessionIdGenerator: undefined`, `enableJsonResponse: true`, CORS habilitado).
+- **`GET /health`** — Estado del servidor, versión y listado de herramientas.
+
+Conectar un cliente MCP remoto:
+
+```json
+{
+  "mcpServers": {
+    "agro-mcp": {
+      "url": "https://TU-PROYECTO.vercel.app/mcp"
+    }
+  }
+}
+```
+
+Para desplegar: importá `EmilianoZarza/agro-mcp` (`main`) en Vercel o ejecutá `npx vercel --prod` con `VERCEL_TOKEN`. `vercel.json` incluye `data/**` en las funciones serverless para que `search_senasa` funcione en producción.
+
 ---
 
 ## Ejemplos de prompts
@@ -156,6 +178,16 @@ npm run build       # tsup -> dist/index.js
 > **Note:** `v0.1.0` is not published to npm yet. Build locally with `npm ci && npm run build` and point your MCP client to `node /ABSOLUTE/PATH/TO/agro-mcp/dist/index.js`, or use `npx -y @emilianozarza/agro-mcp` once published.
 
 Use the JSON snippets above for **Claude Desktop**, **Cursor** (`.cursor/mcp.json`), and **Gemini CLI** (`~/.gemini/settings.json`).
+
+### Vercel Deployment (Streamable HTTP)
+
+This repository is ready for Vercel production deployments using **stateless MCP Streamable HTTP** (`api/mcp.ts`, `api/health.ts`, `vercel.json`, and `public/index.html`):
+
+- **`/`** — Static landing page with dynamic connection snippet.
+- **`POST /mcp`** — Stateless MCP Streamable HTTP endpoint (`enableJsonResponse: true`, CORS enabled).
+- **`GET /health`** — Server status, version, and registered tool names.
+
+Connect any remote MCP client using your deployed URL (`https://YOUR-PROJECT.vercel.app/mcp`). Deploy by importing `EmilianoZarza/agro-mcp` (`main`) in the Vercel Dashboard or running `npx vercel --prod`. `vercel.json` bundles `data/**` so `search_senasa` works inside serverless functions.
 
 ### Example Prompts
 
