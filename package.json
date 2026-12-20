@@ -1,0 +1,58 @@
+{
+  "name": "@emilianozarza/agro-mcp",
+  "version": "0.1.0",
+  "description": "Servidor MCP (Model Context Protocol) con datos del agro argentino",
+  "type": "module",
+  "license": "MIT",
+  "author": "Emiliano Zarza",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EmilianoZarza/agro-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EmilianoZarza/agro-mcp/issues"
+  },
+  "homepage": "https://github.com/EmilianoZarza/agro-mcp#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "agro-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "data",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "agro",
+    "argentina",
+    "senasa",
+    "open-meteo",
+    "dolar",
+    "agriculture",
+    "typescript"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
